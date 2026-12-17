@@ -1,0 +1,200 @@
+{
+  "number": "01",
+  "year": "2026",
+  "topic": "Change blindness",
+  "title": "Animation as Functional Substitute for Text",
+  "subtitle": "Focus over style",
+  "blocks": [
+    {
+      "type": "text",
+      "content": [
+        [
+          {
+            "text": "State changes in B2B interfaces routinely go unnoticed. This is change blindness, a documented failure of attention, and it remains largely unexplored for high-stakes interfaces like access governance. That gap persists even as evidence for animated transitions in data visualization keeps growing."
+          }
+        ],
+        [
+          {
+            "text": "This work proposes three principles for change resistant design: Change Economy, Change Locality, and Change Salience. They are tested through Trace, a prototype comparing text-only, animation-only, and hybrid conditions on a real access-governance scenario. The goal is not to show that animation is always better. It is to identify when animation functions as communication instead of decoration."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "lead": "State Changes Vanish In The Space Between Renders",
+      "content": [
+        [
+          {
+            "text": "Every interface that relies on polling creates the exact conditions for change blindness..."
+          }
+        ],
+        {
+          "demo": "permissions",
+          "person": "Marco Rossi",
+          "role": "Access Admin",
+          "before": ["Read", "Write", "Admin"],
+          "after": ["Read", "Write"]
+        },
+        [
+          {
+            "text": "If you'd looked away for a few seconds, would you have caught it?"
+          }
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "lead": "The Three Principles for Change Resistant Design",
+      "content": [
+        [
+          {
+            "text": "1. Fewer Changes Are Easier To Catch — Change Economy",
+            "strong": true
+          }
+        ],
+        [
+          {
+            "text": "Every simultaneous update dilutes the odds that any single one gets noticed. In an access-governance table, a permission change should trigger the alarm. A name edit or a timestamp update shouldn't get the same treatment."
+          }
+        ],
+        [
+          {
+            "text": "2. Attention Follows Position, Not Intention — Change Locality",
+            "strong": true
+          }
+        ],
+        [
+          {
+            "text": "A change outside the user's current focal point fails because it assumed attention that was never there. Subtlety isn't the problem. The eye is already on the status column. A toast notification buried in the corner starts from nothing."
+          }
+        ],
+        [
+          {
+            "text": "3. A Silent Update Is An Invisible One — Change Salience",
+            "strong": true
+          }
+        ],
+        [
+          {
+            "text": "A badge that's always colored competes for attention constantly, and gets tuned out. One that stays quiet until it changes only has to ask once. That's the one moment it actually matters."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "content": [
+        [
+          {
+            "text": "Trace tests these principles directly. It simulates a realistic access-governance table, replaying the exact same permission change under three conditions: silent text-only updates, animation-only transitions, and a hybrid combination of motion and redundant text."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "figure",
+      "label": "Trace demo (GIF)",
+      "link": {
+        "text": "View interactive demo",
+        "href": "https://animation-as-comunication.vercel.app/screen"
+      }
+    },
+    {
+      "type": "text",
+      "content": [
+        [
+          {
+            "text": "Nine participants viewed the same access-governance table twice: once under the standard design, once under Trace, in randomized order. Before each round, they were asked to name who was on the Finance team. That task kept their attention away from the row that was about to change."
+          }
+        ],
+        {
+          "stats": [
+            { "value": "8 of 9", "label": "Standard design" },
+            { "value": "9 of 9", "label": "Trace" }
+          ]
+        },
+        [
+          {
+            "text": "Under the standard design, one out of nine participants missed the escalation entirely. Afterward, they described the table as unchanged."
+          }
+        ],
+        [
+          {
+            "text": "Under Trace, all nine participants noticed the change. That includes the participant who missed it under the standard design. Trace closed the full gap. Nobody did worse under Trace than they did under the standard design."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "lead": "How This Compares to the Existing Research",
+      "content": [
+        [
+          {
+            "text": "Trace's informal test isn't the first evidence that animated transitions help viewers track change. It sits at the end of a longer, cross-domain line of research asking the same question."
+          }
+        ],
+        [
+          {
+            "text": "In 1999, Benjamin Bederson and Angela Boltman animated a viewpoint change in a spatial information system, a family tree explorer. Users who saw the animated version reconstructed the tree's structure from memory more accurately than users who saw a static jump. It cost them nothing in task time."
+          }
+        ],
+        [
+          {
+            "text": "Three years later, Barbara Tversky, Julie Morrison, and Mireille Betrancourt reviewed the broader literature and pushed back on that optimism. Animation isn't automatically better than a static image. What mattered, they argued, was congruence and apprehension. The motion had to visually match the change it represented, and the viewer had to actually be able to perceive it. That skepticism shaped the next decade of work on the question."
+          }
+        ],
+        [
+          {
+            "text": "Jeffrey Heer and George Robertson picked it up in 2007. They ran nearly 300 trials testing animated transitions across three kinds of statistical charts: bar, pie, and scatter. Well-designed transitions significantly improved how well people could track values through a change. Badly designed ones did the opposite. Transitions that were too complex, or that broke the visual logic of the data, produced misreadings instead of preventing them."
+          }
+        ],
+        [
+          {
+            "text": "Trace's own test lands in a domain none of these studies touched. It comes nearly two decades after the last of them. The animation-only condition drew attention reliably. It just didn't tell anyone what had changed. The hybrid condition did two things at once. It matched motion to the change itself, and it kept a label legible after the motion settled. The border grows more saturated as severity rises, and stays in place once the pulse ends."
+          }
+        ],
+        [
+          {
+            "text": "This pattern now spans a spatial tree, a statistical chart, and an access-governance table. In every case, motion earned its value by representing the change accurately. Moving alone was never enough."
+          }
+        ],
+        [{ "text": "References", "strong": true }],
+        {
+          "references": [
+            "Bederson, B. B., & Boltman, A. (1999). Does Animation Help Users Build Mental Maps of Spatial Information? Proceedings of IEEE InfoVis '99, 28–35.",
+            "Tversky, B., Morrison, J. B., & Betrancourt, M. (2002). Animation: Can it facilitate? International Journal of Human-Computer Studies, 57(4), 247–262.",
+            "Heer, J., & Robertson, G. (2007). Animated Transitions in Statistical Data Graphics. IEEE Transactions on Visualization and Computer Graphics, 13(6), 1240–1247."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "lead": "What This Project Argues, and What It Doesn't",
+      "content": [
+        [
+          {
+            "text": "Noticing a change and understanding a change are two different perceptual tasks. Most interfaces only attempt the first, and some don't even manage that. Animation alone draws the eye, but it doesn't name what moved. Text alone names it, but only for someone already looking. The hybrid condition did both. Motion drew attention, and a label survived once the motion settled. It was the only condition where noticing and correct identification converged."
+          }
+        ],
+        [
+          {
+            "text": "That distinction matters most in the interfaces least often designed for it. In an entitlement or access-governance system, a missed state change isn't a cosmetic failure. It's an unreviewed privilege escalation sitting in plain sight. A like counter can afford to go unnoticed. A permissions table can't. Nobody ever finds out the gap was there."
+          }
+        ],
+        [
+          {
+            "text": "This project doesn't claim more than what it tested. Nine participants, one interface pattern, one domain, one afternoon. That's enough to show a real pattern. It isn't enough to call this a validated design system. The right way to read it is as an argument for running this test properly, inside the governance tools people actually use."
+          }
+        ],
+        [
+          {
+            "text": "One constraint shaped every decision in this table, and it generalizes past it. A visual signal should mean exactly one thing at a time. Severity color never appears without a change behind it. The essay you're reading and the product it describes don't share a palette. The tutorial layer dims everything except what it's explaining. None of that is decoration. It's the same rule, applied three times over."
+          }
+        ]
+      ]
+    }
+  ]
+}

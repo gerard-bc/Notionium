@@ -4,7 +4,24 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>notionium</title>
+    <title>Research articles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap"
+    />
+    <script>
+      // Apply the theme before first paint so there is no flash.
+      let saved = null;
+      try {
+        saved = localStorage.getItem('tema');
+      } catch {
+        // storage blocked: fall back to the system preference
+      }
+      const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = (saved === 'glaciar' || saved === 'glaciar-hondo' ? saved : null) ?? (prefersDark ? 'glaciar-hondo' : 'glaciar');
+    </script>
   </head>
   <body>
     <div id="root"></div>

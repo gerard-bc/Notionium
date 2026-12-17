@@ -1,0 +1,17 @@
+{
+  "name": "Gerard Bataller",
+  "intro": "Welcome to my blog! I'm Gerard and here I document my latest explorations.",
+  "introNote": "This is not my portfolio, but my blog.",
+  "section": "UX",
+  "links": [
+    {
+      "text": "gerardbataller.com",
+      "href": "https://gerardbataller.com"
+    },
+    {
+      "text": "LinkedIn",
+      "href": "https://www.linkedin.com/in/gerard-bataller-canet-963394372/",
+      "icon": "linkedin"
+    }
+  ]
+}

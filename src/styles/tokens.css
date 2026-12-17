@@ -1,0 +1,169 @@
+/* Design tokens for the research-articles site.
+   The only source of visual values: change colors, type, spacing and motion here.
+   Global styles live in src/index.css.
+   Default theme: glaciar. Switch with <html data-theme="glaciar-hondo">. */
+
+:root,
+[data-theme='glaciar'] {
+  --bg: #e8eef2; /* page background, pale ice */
+  --fg: #141a1e; /* ink: text, borders, buttons */
+  --muted: #2a3236; /* secondary text. Never use --fog-1 for text on this theme (~2.8:1) */
+  --line: #bfc8ce; /* soft dividers */
+  --slot: #d8e2e8; /* background of image placeholders */
+  --highlight: #a7c2cd; /* flash in the animated demo */
+  --panel: rgba(255, 255, 255, 0.42); /* frosted panel fill */
+  --panel-edge: rgba(255, 255, 255, 0.85); /* frosted panel top highlight */
+  --fog-1: #6c929f; /* fog only: never text */
+  --fog-2: #a7c2cd;
+}
+
+[data-theme='glaciar-hondo'] {
+  --bg: #141a1e;
+  --fg: #e8eef2;
+  --muted: #bfc8ce;
+  --line: #2a3236;
+  --slot: #1c2328;
+  --highlight: #6c929f;
+  --panel: rgba(167, 194, 205, 0.07);
+  --panel-edge: rgba(232, 238, 242, 0.16);
+  --fog-1: #6c929f;
+  --fog-2: #a7c2cd;
+}
+
+:root {
+  /* Fonts. If you change a family, also update the <link> in index.html */
+  --font-display: 'Space Mono', ui-monospace, monospace; /* titles */
+  --font-label: var(--font-display); /* section labels; can diverge from titles later */
+  --font-ui: 'Inter', system-ui, sans-serif; /* metadata, nav, buttons, demo controls */
+  --font-read: 'Open Sans', system-ui, sans-serif; /* reading text */
+
+  /* Text sizes. clamp(min, fluid, max) grows with the window between two limits. */
+  --text-intro: clamp(26px, min(4vw, 5.5vh), 56px); /* welcome sentence; also follows window height */
+  --text-h1-project: clamp(42px, 5.8vw, 88px);
+  --text-subtitle: clamp(18px, 1.7vw, 24px);
+  --text-h2: clamp(24px, 2.3vw, 34px);
+  --text-h2-small: 18px; /* section labels: Abstract, Results... */
+  --text-body: 21px;
+  --text-note: 19px; /* note under the demo */
+  --text-index: clamp(24px, 2.6vw, 34px); /* article titles in the home list */
+  --text-arrow: 20px; /* arrow in the home list */
+  --text-ui: 17px;
+  --text-footer: 16px;
+  --text-meta: 15px;
+
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* Line height (leading) and letter spacing (tracking) */
+  --leading-home: 1.15; /* welcome sentence on the home page */
+  --leading-title: 1.02;
+  --leading-lead: 1.15; /* sentence that opens a section */
+  --leading-index: 1.35; /* titles in the home list */
+  --leading-note: 1.6; /* demo note and footer */
+  --leading-body: 1.7;
+  --tracking-title: -0.02em;
+  --tracking-label: 0.04em; /* section labels */
+
+  /* Spacing: the empty room between and inside elements.
+     A fixed set of steps, so gaps stay consistent across the site. */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 40px;
+  --space-3xl: 48px;
+  --space-4xl: 64px;
+  --space-5xl: 96px;
+  --page-pad: clamp(32px, 6vw, 96px); /* margin around the page */
+  --page-pad-bottom: clamp(40px, 5vw, 72px); /* bottom margin of an article */
+  /* Home spacing follows the window HEIGHT (vh), so the whole page fits one screen. */
+  --row-pad: clamp(var(--space-md), 4vh, var(--space-4xl)); /* vertical room inside an index row */
+  --home-pad-y: clamp(var(--space-md), 4vh, var(--page-pad)); /* top and bottom margin of the home page */
+  --home-gap: clamp(var(--space-md), 3vh, var(--space-4xl)); /* between header, content and footer */
+  --home-block-gap: clamp(var(--space-xl), 7vh, var(--space-5xl)); /* between intro and list */
+  --section-gap: clamp(96px, 12vw, 180px); /* room between article sections */
+  --blur-panel: 14px; /* frosted panel backdrop blur */
+  --tap: 44px; /* minimum size of anything clickable */
+
+  /* Shapes and lines */
+  --border-width: 1px;
+  --radius-round: 50%;
+  --radius-pill: 999px;
+  --icon-size: 20px; /* back arrow */
+  --icon-size-lg: 28px; /* LinkedIn icon */
+  --icon-stroke: 1.5px; /* line weight of icons */
+  /* Theme switch: track, knob, padding, icon, and how far the knob travels */
+  --toggle-w: 56px;
+  --toggle-h: 30px;
+  --toggle-knob: 24px;
+  --toggle-pad: 3px;
+  --toggle-icon: 14px;
+  --toggle-shift: calc(var(--toggle-w) - var(--toggle-knob) - 2 * var(--toggle-pad));
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --underline-offset: 5px;
+
+  /* Layout */
+  --measure: 66ch; /* maximum width of reading text */
+  --title-max: 800px; /* maximum width of title blocks */
+  --hero-ratio: 16 / 10;
+  --figure-ratio: 4 / 3;
+  --media-min: 300px; /* minimum width of a stat tile */
+  --rail-gap: clamp(var(--space-5xl), 10vw, 192px); /* space between rail and article on desktop */
+  --rail-basis: 200px; /* metadata rail; stacks above the article if the content column does not fit */
+  --content-basis: 560px; /* article column */
+  --card-min: 320px; /* minimum demo card width */
+  --index-arrow-width: 24px; /* arrow column in the home list */
+
+  /* Motion */
+  --duration-theme: 400ms;
+  --duration-arrow: 200ms;
+  --duration-toggle: 200ms; /* theme switch knob */
+  --shift-arrow: 6px; /* how far the arrow moves on hover */
+  --duration-status-out: 180ms;
+  --duration-status-in: 400ms;
+  --duration-flash: 1200ms;
+  --shift-status: 8px; /* status movement in demo B */
+  --fog-opacity: 0.6;
+  --fog-blur: 110px;
+  --duration-fog: 60s; /* base drift time; each blob scales it (about 56s to 74s) */
+  --fog-blob-size: 640px;
+  --fog-hero-height: 1020px; /* the hero zone is as tall as its fade-out */
+  /* Hero zone: solid for the first 600px, then fades out */
+  --fog-hero-mask: linear-gradient(to bottom, #000 0, #000 600px, transparent 1020px);
+  /* Margin zone: fog only in the outer margins, never behind the reading column */
+  --fog-margin-mask: linear-gradient(
+    to right,
+    #000 0,
+    #000 90px,
+    transparent 340px,
+    transparent calc(100% - 320px),
+    #000 calc(100% - 40px),
+    #000 100%
+  );
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --theme-transition:
+    background-color var(--duration-theme) ease,
+    color var(--duration-theme) ease, border-color var(--duration-theme) ease;
+}
+
+/* No movement. The color flash in demo B stays on purpose. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-theme: 0ms;
+    --duration-arrow: 0ms;
+    --duration-toggle: 0ms;
+    --shift-arrow: 0px;
+    --duration-status-out: 0ms;
+    --duration-status-in: 0ms;
+    --shift-status: 0px;
+  }
+}
+
+/* Layout breakpoint. At this width and above the rail sits beside the article; below it, under it.
+   Used as the `rail:` variant. */
+@theme {
+  --breakpoint-rail: 1200px;
+}

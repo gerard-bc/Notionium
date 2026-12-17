@@ -1,43 +1,74 @@
 import { useState } from 'react';
 
-type Theme = 'crema' | 'granate';
+type Theme = 'glaciar' | 'glaciar-hondo';
 
-const THEME_LABELS: Record<Theme, string> = { crema: 'Cream', granate: 'Garnet' };
-
-// El script de index.html ya puso data-theme en <html> antes de pintar: lo leemos de ahí.
+// The script in index.html already set data-theme on <html> before first paint: read it from there.
 function readCurrentTheme(): Theme {
-  return document.documentElement.dataset.theme === 'granate' ? 'granate' : 'crema';
+  return document.documentElement.dataset.theme === 'glaciar-hondo' ? 'glaciar-hondo' : 'glaciar';
 }
 
+const ICON =
+  'size-(--toggle-icon) fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:var(--icon-stroke)]';
+
+function Sun() {
+  return (
+    <svg viewBox='0 0 24 24' aria-hidden='true' className={ICON}>
+      <circle cx='12' cy='12' r='4' />
+      <path d='M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4' />
+    </svg>
+  );
+}
+
+function Moon() {
+  return (
+    <svg viewBox='0 0 24 24' aria-hidden='true' className={ICON}>
+      <path d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z' />
+    </svg>
+  );
+}
+
+// A sun/moon switch with no outline and no colour names. Dark = Glacier deep.
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>(readCurrentTheme);
-  const other: Theme = theme === 'crema' ? 'granate' : 'crema';
+  const dark = theme === 'glaciar-hondo';
 
   function handleClick() {
-    document.documentElement.dataset.theme = other;
+    const next: Theme = dark ? 'glaciar' : 'glaciar-hondo';
+    document.documentElement.dataset.theme = next;
     try {
-      localStorage.setItem('tema', other);
+      localStorage.setItem('tema', next);
     } catch {
-      // almacenamiento bloqueado: el cambio sigue funcionando, solo no se recuerda
+      // storage blocked: the switch still works, it just is not remembered
     }
-    setTheme(other);
+    setTheme(next);
   }
 
   return (
+    // The button keeps the full tap size; the visible track inside it is smaller.
     <button
       type='button'
+      role='switch'
+      aria-checked={dark}
+      aria-label='Dark theme'
       onClick={handleClick}
-      aria-label='Change color palette'
-      className='inline-flex min-h-(--tap) cursor-pointer items-center gap-(--space-sm) border border-(color:--fg) border-solid bg-transparent px-(--space-md) py-(--space-sm) text-(color:--fg) text-(length:--text-meta) [border-width:var(--border-width)] [transition:var(--theme-transition)]'
+      className='inline-flex min-h-(--tap) cursor-pointer items-center bg-transparent p-0 text-(color:--muted)'
     >
-      {/* Círculo con el color de fondo del OTRO tema: data-theme hace que --bg valga lo del otro tema aquí dentro. */}
-      <span
-        aria-hidden='true'
-        className='inline-block size-(--swatch-size) overflow-hidden rounded-(--radius-round) border border-(color:--fg) border-solid [border-width:var(--border-width)] [transition:var(--theme-transition)]'
-      >
-        <span data-theme={other} className='block size-full bg-(--bg)' />
+      <span className='relative flex h-(--toggle-h) w-(--toggle-w) items-center justify-between rounded-(--radius-pill) bg-(--line) px-(--toggle-pad) [transition:var(--theme-transition)]'>
+        {/* Both icons rest on the track; the knob covers the active one. */}
+        <span className='grid size-(--toggle-knob) place-items-center'>
+          <Sun />
+        </span>
+        <span className='grid size-(--toggle-knob) place-items-center'>
+          <Moon />
+        </span>
+        <span
+          className={`absolute top-(--toggle-pad) left-(--toggle-pad) grid size-(--toggle-knob) place-items-center rounded-(--radius-round) bg-(--fg) text-(color:--bg) [transition:translate_var(--duration-toggle)_var(--ease-out),background-color_var(--duration-theme)_ease] ${
+            dark ? 'translate-x-(--toggle-shift)' : ''
+          }`}
+        >
+          {dark ? <Moon /> : <Sun />}
+        </span>
       </span>
-      <span>{THEME_LABELS[other]}</span>
     </button>
   );
 }

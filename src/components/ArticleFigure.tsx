@@ -5,12 +5,12 @@ type ArticleFigureProps = { block: FigureBlock };
 
 export default function ArticleFigure({ block }: ArticleFigureProps) {
   return (
-    <figure className='flex flex-col gap-(--space-md) pl-(--page-pad)'>
+    <figure className='flex flex-col gap-(--space-md)'>
       <MediaSlot
         label={block.label}
         src={block.src}
         alt={block.alt}
-        className='aspect-(--figure-ratio) w-(--figure-width) min-w-[min(var(--media-min),100%)]'
+        className='aspect-(--figure-ratio) w-full'
       />
       {block.caption && (
         <figcaption className='text-(length:--text-meta)'>{block.caption}</figcaption>

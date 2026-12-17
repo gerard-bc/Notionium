@@ -9,18 +9,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Space+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap"
     />
     <script>
-      // Aplica el tema antes de pintar para que no haya parpadeo.
+      // Apply the theme before first paint so there is no flash.
       let saved = null;
       try {
         saved = localStorage.getItem('tema');
       } catch {
-        // almacenamiento bloqueado: se usa la preferencia del sistema
+        // storage blocked: fall back to the system preference
       }
       const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.theme = saved ?? (prefersDark ? 'granate' : 'crema');
+      document.documentElement.dataset.theme = (saved === 'glaciar' || saved === 'glaciar-hondo' ? saved : null) ?? (prefersDark ? 'glaciar-hondo' : 'glaciar');
     </script>
   </head>
   <body>

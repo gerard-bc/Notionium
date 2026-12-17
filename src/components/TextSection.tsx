@@ -2,18 +2,22 @@ import type { TextBlock } from '../content/articles';
 import PermissionsDemo from './PermissionsDemo';
 import ReferenceList from './ReferenceList';
 import RichText from './RichText';
+import SectionLabel from './SectionLabel';
 import StatsList from './StatsList';
 
 type TextSectionProps = { block: TextBlock };
 
 export default function TextSection({ block }: TextSectionProps) {
   return (
-    // En pantallas estrechas la etiqueta y el texto no caben en una fila y se apilan solos (flex-wrap).
-    <section className='flex flex-wrap gap-x-(--space-4xl) gap-y-(--space-lg) px-(--page-pad)'>
-      <h2 className='font-(family-name:--font-display) font-(--weight-bold) text-(length:--text-h2) leading-(--leading-lead) flex-[1_1_var(--label-basis)] pt-(--space-2xs)'>
-        {block.lead}
-      </h2>
-      <div className='flex max-w-(--measure) flex-[999_1_var(--body-basis)] flex-col gap-(--space-lg) pt-(--space-md) font-(family-name:--font-read) text-(length:--text-body) leading-(--leading-body)'>
+    // One column inside the article: label, lead sentence, then the text.
+    <section className='flex flex-col gap-(--space-lg)'>
+      {block.heading && <SectionLabel>{block.heading}</SectionLabel>}
+      {block.lead && (
+        <h2 className='font-(family-name:--font-display) font-(--weight-bold) text-(length:--text-h2) leading-(--leading-lead) break-words'>
+          {block.lead}
+        </h2>
+      )}
+      <div className='flex max-w-(--measure) flex-col gap-(--space-lg) font-(family-name:--font-read) text-(length:--text-body) leading-(--leading-body)'>
         {block.content.map((item, i) => {
           // Un párrafo es una lista de trozos; lo demás es un objeto con su propia clave.
           if (Array.isArray(item)) {

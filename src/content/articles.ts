@@ -29,8 +29,8 @@ export type PermissionsDemoItem = {
  */
 export type TextItem = Paragraph | StatsItem | ReferencesItem | PermissionsDemoItem;
 
-/** Sección de texto. `heading` es la etiqueta corta de la izquierda; `lead`, la frase grande que abre el texto. */
-export type TextBlock = { type: 'text'; heading: string; lead?: string; content: TextItem[] };
+/** Sección de texto. `heading` es la etiqueta corta sobre el texto (opcional); `lead`, la frase grande que abre el texto. */
+export type TextBlock = { type: 'text'; heading?: string; lead?: string; content: TextItem[] };
 
 /** Imagen o animación. Sin `src` se muestra un hueco con `label`. `caption` y `link` (bajo el pie) son opcionales. */
 export type FigureBlock = {

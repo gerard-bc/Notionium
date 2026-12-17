@@ -1,0 +1,78 @@
+/* Ambient motion. Fog blobs drift with transform only (translate3d + scale),
+   so the browser keeps them on the GPU and never re-lays-out the page.
+   Durations come from --duration-fog in tokens.css. */
+
+@keyframes fog-drift-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(12vw, 8vh, 0) scale(1.25);
+  }
+}
+
+@keyframes fog-drift-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.15);
+  }
+  to {
+    transform: translate3d(-10vw, 12vh, 0) scale(0.9);
+  }
+}
+
+/* One blob. Colour, size and blur are tokens; each variant sets only place, drift and speed. */
+.fog-blob {
+  position: absolute;
+  width: var(--fog-blob-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(var(--fog-blur));
+  animation-timing-function: ease-in-out;
+  animation-direction: alternate;
+  animation-iteration-count: infinite;
+  /* Phase 3 pauses the drift by setting this on the fog container. */
+  animation-play-state: var(--fog-play-state, running);
+}
+
+.fog-blob-1 {
+  background: radial-gradient(circle, var(--fog-1), transparent 70%);
+}
+
+.fog-blob-2 {
+  background: radial-gradient(circle, var(--fog-2), transparent 70%);
+}
+
+/* Hero zone: blobs along the top */
+.fog-hero-a {
+  top: -20%;
+  left: 5%;
+  animation-name: fog-drift-a;
+  animation-duration: calc(var(--duration-fog) * 0.95); /* 57s */
+}
+.fog-hero-b {
+  top: -10%;
+  right: 5%;
+  animation-name: fog-drift-b;
+  animation-duration: calc(var(--duration-fog) * 1.2); /* 72s */
+}
+
+/* Margin zone: blobs down the left and right edges */
+.fog-margin-a {
+  top: 15%;
+  left: -15%;
+  animation-name: fog-drift-b;
+  animation-duration: calc(var(--duration-fog) * 1.1); /* 66s */
+}
+.fog-margin-b {
+  bottom: 5%;
+  right: -15%;
+  animation-name: fog-drift-a;
+  animation-duration: calc(var(--duration-fog) * 1.23); /* 74s */
+}
+
+/* No drift: the blobs stay where they start, so the static haze remains. */
+@media (prefers-reduced-motion: reduce) {
+  .fog-blob {
+    animation: none;
+  }
+}

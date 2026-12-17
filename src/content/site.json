@@ -1,11 +1,17 @@
 {
   "name": "Gerard Bataller",
-  "tagline": "Design & UX engineering",
-  "section": "Research / UX",
-  "footerTitle": "Research articles",
-  "year": "2026",
+  "intro": "Welcome to my blog! I'm Gerard and here I document my latest explorations.",
+  "introNote": "This is not my portfolio, but my blog.",
+  "section": "UX",
   "links": [
-    { "text": "gerardbataller.com", "href": "https://gerardbataller.com" },
-    { "text": "LinkedIn", "href": "https://www.linkedin.com/in/gerard-bataller-canet-963394372/" }
+    {
+      "text": "gerardbataller.com",
+      "href": "https://gerardbataller.com"
+    },
+    {
+      "text": "LinkedIn",
+      "href": "https://www.linkedin.com/in/gerard-bataller-canet-963394372/",
+      "icon": "linkedin"
+    }
   ]
 }

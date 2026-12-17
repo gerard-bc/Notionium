@@ -1,33 +1,27 @@
 import { Link } from 'react-router';
+import { useSound } from './useSound';
 
 type ProjectRowProps = {
-  number: string;
   title: string;
-  year?: string;
-  /** Without `to`, the row is greyed out and not clickable. */
-  to?: string;
+  year: string;
+  to: string;
 };
 
-// Four columns: number, title, year, arrow. Both kinds of row share them so they line up.
+// Three columns: title, year, arrow.
 const ROW =
-  'grid grid-cols-[var(--index-number-width)_minmax(0,1fr)_auto_var(--index-arrow-width)] items-baseline gap-(--space-lg) border-(color:--fg) border-solid py-(--space-lg) [border-top-width:var(--border-width)]';
+  'grid grid-cols-[minmax(0,1fr)_auto_var(--index-arrow-width)] items-baseline gap-(--space-lg) border-(color:--fg) border-solid py-(--row-pad) [border-top-width:var(--border-width)]';
 const TITLE = 'font-(family-name:--font-read) text-(length:--text-index) leading-(--leading-index)';
 
-export default function ProjectRow({ number, title, year, to }: ProjectRowProps) {
-  if (!to) {
-    return (
-      <div className={`${ROW} text-(--muted)`}>
-        <span>{number}</span>
-        <span className={TITLE}>{title}</span>
-        <span>—</span>
-      </div>
-    );
-  }
+export default function ProjectRow({ title, year, to }: ProjectRowProps) {
+  const { play } = useSound();
 
   return (
     // `group` lets the children react when the pointer is over the whole row.
-    <Link to={to} className={`group ${ROW}`}>
-      <span>{number}</span>
+    <Link
+      to={to}
+      className={`group ${ROW}`}
+      onClick={() => play('navigate')}
+    >
       <span className={`${TITLE} underline-offset-(--underline-offset) group-hover:underline`}>
         {title}
       </span>

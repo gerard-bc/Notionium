@@ -126,6 +126,9 @@
   --duration-status-in: 400ms;
   --duration-flash: 1200ms;
   --shift-status: 8px; /* status movement in demo B */
+  --duration-enter: 240ms; /* page entrance: each block fades and rises */
+  --stagger-enter: 50ms; /* delay added per block (--i in the markup) */
+  --shift-enter: 12px; /* how far a block rises while entering */
   --fog-opacity: 0.6;
   --fog-blur: 110px;
   --duration-fog: 60s; /* base drift time; each blob scales it (about 56s to 74s) */
@@ -159,6 +162,7 @@
     --duration-status-out: 0ms;
     --duration-status-in: 0ms;
     --shift-status: 0px;
+    --shift-enter: 0px; /* entrance keeps a short fade, loses the movement */
   }
 }
 

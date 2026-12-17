@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "animate": {
+      "source": "emilkowalski/skills",
+      "sourceType": "github",
+      "skillPath": "skills/animate/SKILL.md",
+      "computedHash": "34b07c2dd490afca72ce152eb1149a70e1fd2520dca4d6cfe3509fd741910d25"
+    }
+  }
+}

@@ -14,7 +14,7 @@ export default function ArticleRail({ article, siteName }: ArticleRailProps) {
   return (
     // Last in the column below the breakpoint, first in the row above it.
     // `self-stretch` gives the sticky child a tall parent to slide inside.
-    <aside className='order-last flex flex-col font-(family-name:--font-ui) text-(length:--text-meta) rail:order-first rail:flex-[1_1_var(--rail-basis)] rail:self-stretch'>
+    <aside className='enter-fade order-last flex flex-col font-(family-name:--font-ui) text-(length:--text-meta) rail:order-first rail:flex-[1_1_var(--rail-basis)] rail:self-stretch'>
       <div className='flex flex-col items-start gap-(--space-2xl) rail:sticky rail:top-(--page-pad)'>
         <span>{siteName}</span>
         <dl className='grid grid-cols-[auto_auto] gap-x-(--space-lg) gap-y-(--space-xs)'>

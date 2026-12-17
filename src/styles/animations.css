@@ -70,6 +70,38 @@
   animation-duration: calc(var(--duration-fog) * 1.23); /* 74s */
 }
 
+/* Page entrance. Plays once on mount. `--i` (set in the markup) staggers the blocks.
+   `both` keeps the block hidden during its delay. transform + opacity only. */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--shift-enter));
+  }
+}
+
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.enter,
+.enter-fade {
+  animation-duration: var(--duration-enter);
+  animation-timing-function: var(--ease-out);
+  animation-delay: calc(var(--i, 0) * var(--stagger-enter));
+  animation-fill-mode: both;
+}
+
+.enter {
+  animation-name: enter;
+}
+
+/* Opacity only: for the sticky rail, where a transform would fight `position: sticky`. */
+.enter-fade {
+  animation-name: enter-fade;
+}
+
 /* No drift: the blobs stay where they start, so the static haze remains. */
 @media (prefers-reduced-motion: reduce) {
   .fog-blob {

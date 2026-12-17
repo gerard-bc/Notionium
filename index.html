@@ -4,7 +4,24 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>notionium</title>
+    <title>Research articles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Space+Mono:wght@400;700&display=swap"
+    />
+    <script>
+      // Aplica el tema antes de pintar para que no haya parpadeo.
+      let saved = null;
+      try {
+        saved = localStorage.getItem('tema');
+      } catch {
+        // almacenamiento bloqueado: se usa la preferencia del sistema
+      }
+      const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved ?? (prefersDark ? 'granate' : 'crema');
+    </script>
   </head>
   <body>
     <div id="root"></div>

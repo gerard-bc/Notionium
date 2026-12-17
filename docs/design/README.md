@@ -4,7 +4,7 @@ Especificación para implementar el diseño en este proyecto. Usa el stack que y
 
 ## Archivos de esta carpeta
 
-- `tokens.css`: colores de los dos temas, tipografía, espaciado y movimiento. Es la fuente de verdad para los valores.
+- `../../src/styles/tokens.css`: colores de los dos temas, tipografía, espaciado y movimiento. Es la fuente de verdad para los valores.
 - `capturas/`: cómo se ve el diseño (tema Crema).
 - `referencia/*.dc.html`: el código del prototipo. Están en un formato propio del editor de diseño (plantillas `{{ }}`, `<x-dc>`, `<sc-if>`). **Úsalos solo como referencia de estructura y estilos; no los copies tal cual.**
 
